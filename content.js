@@ -125,16 +125,16 @@ const WORKS = [
     featured: true,
 
     // --- Shown in the lists (Home, Projects, Art) ---
-    title: `Remi Case Comp`,
+    title: `Remi App Prototype (AI Assisted)`,
     // PLACEHOLDER: short summary
-    summary: `Redefines flowers with bold black-and-white minimalism, delivering striking graphic artistry that instantly captures the eye.`,
+    summary: `A voice-based study companion that helps college students remember what they learn by explaining it out loud. Winner, ProductSC Compass.`,
     tags: [`Graphic design`],
     // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
     cover: `images/remi-case-comp/cover.jpg`,
 
     // --- Shown on the project's own page, from top to bottom ---
     duration: `Month Year - Month Year`,          // PLACEHOLDER
-    organization: `Organization | Client name`,   // PLACEHOLDER
+    organization: `ProductSC Compass | UX direction and branding | Prototype made with AI tools (Claude, Replit)`,   // PLACEHOLDER
 
     // PLACEHOLDER: looping demo recording (.mp4)
     video: `videos/remi-case-comp.mp4`,
