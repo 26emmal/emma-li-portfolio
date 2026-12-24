@@ -24,6 +24,17 @@ const picture = (src, alt, kind) => `
     <img src="${esc(src)}" alt="${esc(alt)}">
   </span>`;
 
+// A work's looping video, with its cover image underneath.
+// No video? The cover image shows. No cover either? The grey box shows.
+const demo = (w, kind, alt, attributes) => `
+  <span class="media">
+    <span class="media-label"><b>${esc(kind)}</b>
+      ${w.video ? `<span>Add ${esc(w.video)}</span><span>or, for a still image,</span>` : ""}
+      <span>Add ${esc(w.cover)}</span></span>
+    <img src="${esc(w.cover)}" alt="${esc(alt)}">
+    ${w.video ? `<video src="${esc(w.video)}" muted loop playsinline ${attributes}></video>` : ""}
+  </span>`;
+
 // Reveal an image or video only once it has actually loaded
 const reveal = (e) => e.target.closest?.(".media")?.classList.add("loaded");
 document.addEventListener("load", reveal, true);
@@ -89,9 +100,29 @@ const workList = (works) => works.length
           <p>${esc(w.summary)}</p>
           <ul class="tags">${w.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         </div>
-        ${picture(w.cover, "", "Cover image")}
+        ${demo(w, "Thumbnail", "", `aria-hidden="true" tabindex="-1" preload="${reducedMotion ? "auto" : "none"}"`)}
       </article>`).join("")}</div>`
   : `<p>Nothing here yet.</p>`;
+
+// Thumbnail videos load and play only while they're on screen, to keep pages fast.
+// They stay still for visitors who have "Reduce motion" turned on.
+function startThumbnails() {
+  const videos = main.querySelectorAll(".work video");
+  videos.forEach((v) => { v.muted = true; });
+  if (reducedMotion) return;
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) {
+        // If the browser blocks autoplay (e.g. Low Power Mode), still load the first frame
+        target.play().catch((err) => {
+          if (err.name === "NotAllowedError") { target.preload = "auto"; target.load(); }
+        });
+      }
+      else target.pause();
+    }
+  }, { rootMargin: "150px" });
+  videos.forEach((v) => watcher.observe(v));
+}
 
 /* ---------- Gallery (used for both Mid-Fi and Final) ---------------------- */
 
@@ -251,6 +282,8 @@ if (page === "projects" || page === "art") {
     ${workList(WORKS.filter((w) => w.section === page))}`;
 }
 
+if (page !== "project") startThumbnails();
+
 /* ---------- PROJECT FOCUS SCREEN (same layout for every work) ------------- */
 
 if (page === "project" && !work) {
@@ -268,12 +301,9 @@ if (work) {
       <div class="project-fact"><p>${esc(work.organization)}</p></div>
 
       <div class="project-video">
-        <div class="media">
-          <span class="media-label"><b>Looping demo video</b><span>Add ${esc(work.video)}</span></span>
-          <video src="${esc(work.video)}" ${reducedMotion ? "" : "autoplay"} muted loop playsinline
-                 aria-label="${esc(work.title)} demo"></video>
-        </div>
-        <button type="button" class="video-toggle">Pause</button>
+        ${demo(work, "Looping demo video", work.title,
+          `${reducedMotion ? "" : "autoplay"} aria-label="${esc(work.title)} demo"`)}
+        <button type="button" class="video-toggle" hidden>Pause</button>
       </div>
 
       ${gallery("midfi", "Mid-Fi Progress", work.midFiImages, work.title)}
@@ -284,11 +314,14 @@ if (work) {
     </article>`;
 
   const video = main.querySelector("video");
-  const toggle = main.querySelector(".video-toggle");
-  const label = () => { toggle.textContent = video.paused ? "Play" : "Pause"; };
-  video.muted = true; // browsers only allow autoplay when the video is silent
-  video.onplay = video.onpause = video.onloadeddata = label;
-  toggle.onclick = () => (video.paused ? video.play() : video.pause());
+  if (video) {
+    const toggle = main.querySelector(".video-toggle");
+    const label = () => { toggle.textContent = video.paused ? "Play" : "Pause"; };
+    video.muted = true; // browsers only allow autoplay when the video is silent
+    video.onplay = video.onpause = label;
+    video.onloadeddata = () => { toggle.hidden = false; label(); };
+    toggle.onclick = () => (video.paused ? video.play() : video.pause());
+  }
 
   startPreview();
   main.querySelectorAll(".gallery").forEach(startGallery);
