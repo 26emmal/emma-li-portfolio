@@ -213,7 +213,7 @@ const WORKS = [
    /* ===== WORK 4 ========================================================== */
   {
     id: `friendship-simulator`,
-    section: `projects`,
+    section: `art`,
     featured: true,
 
     // --- Shown in the lists (Home, Projects, Art) ---
