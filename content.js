@@ -163,8 +163,100 @@ const WORKS = [
     // PLACEHOLDER: closing paragraph
     finalText: `Placeholder text. Describe the final result here: how the design solved the problem, what impact it had, and what you learned along the way.`,
   },
+  
+   /* ===== WORK 3 ========================================================== */
+  {
+    id: `hyperpop`,
+    section: `projects`,
+    featured: true,
 
-  /* ===== WORK 3 ========================================================== */
+    // --- Shown in the lists (Home, Projects, Art) ---
+    title: `About Hyperpop`,
+    // PLACEHOLDER: short summary
+    summary: `Redefines flowers with bold black-and-white minimalism, delivering striking graphic artistry that instantly captures the eye.`,
+    tags: [`Graphic design`],
+    // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
+    cover: `images/remi-case-comp/cover.jpg`,
+
+    // --- Shown on the project's own page, from top to bottom ---
+    duration: `Month Year - Month Year`,          // PLACEHOLDER
+    organization: `Organization | Client name`,   // PLACEHOLDER
+
+    // PLACEHOLDER: looping demo recording (.mp4)
+    video: `videos/hyperpop.mp4`,
+
+    // PLACEHOLDER: mid-fi pictures
+    midFiImages: [
+      `images/remi-case-comp/midfi-1.jpg`,
+      `images/remi-case-comp/midfi-2.jpg`,
+      `images/remi-case-comp/midfi-3.jpg`,
+      `images/remi-case-comp/midfi-4.jpg`,
+      `images/remi-case-comp/midfi-5.jpg`,
+      `images/remi-case-comp/midfi-6.jpg`,
+    ],
+    // PLACEHOLDER: paragraph under the mid-fi pictures
+    midFiText: `Placeholder text. Describe your mid-fi stage here: what you explored, what you tested, what feedback you received, and what you decided to change because of it.`,
+
+    // PLACEHOLDER: final pictures
+    finalImages: [
+      `images/remi-case-comp/final-1.jpg`,
+      `images/remi-case-comp/final-2.jpg`,
+      `images/remi-case-comp/final-3.jpg`,
+      `images/remi-case-comp/final-4.jpg`,
+      `images/remi-case-comp/final-5.jpg`,
+      `images/remi-case-comp/final-6.jpg`,
+    ],
+    // PLACEHOLDER: closing paragraph
+    finalText: `Placeholder text. Describe the final result here: how the design solved the problem, what impact it had, and what you learned along the way.`,
+  },
+  
+   /* ===== WORK 4 ========================================================== */
+  {
+    id: `friendship-simulator`,
+    section: `projects`,
+    featured: true,
+
+    // --- Shown in the lists (Home, Projects, Art) ---
+    title: `Friendship Simulator`,
+    // PLACEHOLDER: short summary
+    summary: `Redefines flowers with bold black-and-white minimalism, delivering striking graphic artistry that instantly captures the eye.`,
+    tags: [`Graphic design`],
+    // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
+    cover: `images/remi-case-comp/cover.jpg`,
+
+    // --- Shown on the project's own page, from top to bottom ---
+    duration: `Month Year - Month Year`,          // PLACEHOLDER
+    organization: `Organization | Client name`,   // PLACEHOLDER
+
+    // PLACEHOLDER: looping demo recording (.mp4)
+    video: `videos/friendship-simulator.mp4`,
+
+    // PLACEHOLDER: mid-fi pictures
+    midFiImages: [
+      `images/remi-case-comp/midfi-1.jpg`,
+      `images/remi-case-comp/midfi-2.jpg`,
+      `images/remi-case-comp/midfi-3.jpg`,
+      `images/remi-case-comp/midfi-4.jpg`,
+      `images/remi-case-comp/midfi-5.jpg`,
+      `images/remi-case-comp/midfi-6.jpg`,
+    ],
+    // PLACEHOLDER: paragraph under the mid-fi pictures
+    midFiText: `Placeholder text. Describe your mid-fi stage here: what you explored, what you tested, what feedback you received, and what you decided to change because of it.`,
+
+    // PLACEHOLDER: final pictures
+    finalImages: [
+      `images/remi-case-comp/final-1.jpg`,
+      `images/remi-case-comp/final-2.jpg`,
+      `images/remi-case-comp/final-3.jpg`,
+      `images/remi-case-comp/final-4.jpg`,
+      `images/remi-case-comp/final-5.jpg`,
+      `images/remi-case-comp/final-6.jpg`,
+    ],
+    // PLACEHOLDER: closing paragraph
+    finalText: `Placeholder text. Describe the final result here: how the design solved the problem, what impact it had, and what you learned along the way.`,
+  },
+  
+  /* ===== WORK 5 ========================================================== */
   {
     id: `immersive-exhibit`,
     section: `art`,       // <- change to `projects` if it belongs there instead
