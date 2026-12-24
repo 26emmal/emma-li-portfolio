@@ -30,7 +30,7 @@ const SITE = {
   homeSubtitle: `Featured Work`,
 
   // PLACEHOLDER: your email address
-  email: `your.email@example.com`,
+  email: `emmali@usc.edu`,
 
   // What the Email button does:
   //   `gmail`    = opens a new tab with a Gmail draft addressed to you
@@ -38,11 +38,11 @@ const SITE = {
   emailOpensIn: `gmail`,
 
   // PLACEHOLDER: your LinkedIn profile link
-  linkedin: `https://www.linkedin.com/in/your-username`,
+  linkedin: `https://www.linkedin.com/in/emma-li-a23328422/`,
 
   // PLACEHOLDER: replace the file files/resume.pdf with your real resume
   // (keep the same name), OR paste a link here, such as a Google Drive link.
-  resume: `files/resume.pdf`,
+  resume: `https://docs.google.com/document/d/18IP4Dv7jGD1XlpIZram-2M2yEm9jw6Qul1DLCv1IhcI/edit?usp=sharing`,
 
   aboutHeading: `About Me`,
 
@@ -50,7 +50,7 @@ const SITE = {
   aboutText: `Dolor sit amet, consectetur adipiscing elit. Suspendisse purus velit, pretium et vulputate id, consequat dignissim eros.`,
 
   // PLACEHOLDER: your portrait (a square photo works best, it's cropped to a circle)
-  aboutPhoto: `images/about/portrait.jpg`,
+  aboutPhoto: `images/about/heaadshot.JPG`,
 };
 
 
