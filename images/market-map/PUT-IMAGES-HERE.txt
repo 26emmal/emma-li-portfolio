@@ -1,0 +1,7 @@
+Put these pictures in this folder:
+
+cover.jpg
+midfi-1.jpg to midfi-6.jpg
+final-1.jpg to final-6.jpg
+
+Using different names or a different number of pictures? Update content.js to match.
