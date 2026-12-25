@@ -279,12 +279,10 @@ const WORKS = [
 
     // PLACEHOLDER: mid-fi pictures
     midFiImages: [
-      `images/immersive-exhibit/midfi-1.jpg`,
-      `images/immersive-exhibit/midfi-2.jpg`,
-      `images/immersive-exhibit/midfi-3.jpg`,
-      `images/immersive-exhibit/midfi-4.jpg`,
-      `images/immersive-exhibit/midfi-5.jpg`,
-      `images/immersive-exhibit/midfi-6.jpg`,
+      `images/immersive-exhibit/roomlayout.jpg`,
+      `images/immersive-exhibit/spreadsheet_CL.jpg`,
+      `images/immersive-exhibit/doc_CL.jpg`,
+      `images/immersive-exhibit/midfi.jpg`,
     ],
     // PLACEHOLDER: paragraph under the mid-fi pictures
     midFiText: `Placeholder text. Describe your mid-fi stage here: what you explored, what you tested, what feedback you received, and what you decided to change because of it.`,

@@ -306,10 +306,10 @@ if (work) {
         <button type="button" class="video-toggle" hidden>Pause</button>
       </div>
 
-      ${gallery("midfi", "Mid-Fi Progress", work.midFiImages, work.title)}
+      ${gallery("midfi", "Process", work.midFiImages, work.title)}
       <div class="project-text">${paragraphs(work.midFiText)}</div>
 
-      ${gallery("final", "Final Progress", work.finalImages, work.title)}
+      ${gallery("final", "Final", work.finalImages, work.title)}
       <div class="project-text">${paragraphs(work.finalText)}</div>
     </article>`;
 
