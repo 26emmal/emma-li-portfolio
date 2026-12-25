@@ -50,7 +50,7 @@ const SITE = {
   aboutText: `Dolor sit amet, consectetur adipiscing elit. Suspendisse purus velit, pretium et vulputate id, consequat dignissim eros.`,
 
   // PLACEHOLDER: your portrait (a square photo works best, it's cropped to a circle)
-  aboutPhoto: `images/about/heaadshot.JPG`,
+  aboutPhoto: `images/about/headshot.JPG`,
 };
 
 
@@ -265,17 +265,17 @@ const WORKS = [
     // --- Shown in the lists (Home, Projects, Art) ---
     title: `Immersive Exhibit`,
     // PLACEHOLDER: short summary
-    summary: `Focuses on graphic design for whimsical animal art, turning wildlife into whimsical digital illustrations where colours blend in fantastic, dreamlike harmony.`,
+    summary: `An immersive narrative-driven exhibit set in the bedroom of an obsessive fan in which visitors piece together the disappearance of the room's owner.`,
     tags: [`Graphic design`],
     // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
     cover: `images/immersive-exhibit/cover.jpg`,
 
     // --- Shown on the project's own page, from top to bottom ---
     duration: `Month Year - Month Year`,          // PLACEHOLDER
-    organization: `Organization | Client name`,   // PLACEHOLDER
+    organization: `Creative Labs`,   // PLACEHOLDER
 
     // PLACEHOLDER: looping demo recording (.mp4)
-    video: `videos/immersive-exhibit.mp4`,
+    video: ``,
 
     // PLACEHOLDER: mid-fi pictures
     midFiImages: [
