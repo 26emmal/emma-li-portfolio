@@ -31,7 +31,8 @@ const demo = (w, kind, alt, attributes) => `
     <span class="media-label"><b>${esc(kind)}</b>
       ${w.video ? `<span>Add ${esc(w.video)}</span><span>or, for a still image,</span>` : ""}
       <span>Add ${esc(w.cover)}</span></span>
-    <img src="${esc(w.cover)}" alt="${esc(alt)}">
+        ${[].concat(w.cover).map((src, i, all) =>
+      `<img src="${esc(src)}" alt="${i ? "" : esc(alt)}" class="${all.length > 1 ? "slide" : ""} ${i ? "" : "on"}">`).join("")}
     ${w.video ? `<video src="${esc(w.video)}" muted loop playsinline ${attributes}></video>` : ""}
   </span>`;
 
@@ -71,7 +72,7 @@ document.querySelector(".sidebar").innerHTML = `
   <div class="menu" id="menu">
     <nav aria-label="Main">
       ${navLink("projects.html", "Projects", "projects")}
-      ${navLink("art.html", "Art", "art")}
+      ${navLink("art.html", "Artwork", "art")}
       ${navLink("index.html#about", "About", "about")}
     </nav>
     <div class="contact">
@@ -275,7 +276,7 @@ if (page === "home") {
 /* ---------- PROJECTS and ART ---------------------------------------------- */
 
 if (page === "projects" || page === "art") {
-  const heading = page === "art" ? "Art" : "Projects";
+  const heading = page === "art" ? "Artwork" : "Projects";
   document.title = `${heading} | ${SITE.name}`;
   main.innerHTML = `
     <h1 class="page-title">${heading}</h1>
@@ -306,7 +307,7 @@ if (work) {
         <button type="button" class="video-toggle" hidden>Pause</button>
       </div>
 
-      ${gallery("midfi", "Process", work.midFiImages, work.title)}
+            ${gallery("midfi", work.midFiHeading || "Process", work.midFiImages, work.title)}
       <div class="project-text">${paragraphs(work.midFiText)}</div>
 
       ${gallery("final", "Final", work.finalImages, work.title)}
@@ -325,4 +326,40 @@ if (work) {
 
   startPreview();
   main.querySelectorAll(".gallery").forEach(startGallery);
+}
+
+/* ---------- Thumbnail slideshow (when "cover" is a list of images) -------- */
+
+const SLIDE_SECONDS = 4; // how long each image stays on screen
+
+if (!reducedMotion) {
+  main.querySelectorAll(".media").forEach((box) => {
+    const slides = [...box.querySelectorAll(".slide")];
+    if (slides.length < 2) return;
+    setInterval(() => {
+      if (box.querySelector("video")?.readyState >= 2) return; // a video is playing instead
+      const ready = slides.filter((img) => img.naturalWidth);  // skips missing files
+      if (!ready.length) return;
+      const now = ready.findIndex((img) => img.classList.contains("on"));
+      const next = ready[(now + 1) % ready.length];
+      slides.forEach((img) => img.classList.toggle("on", img === next));
+    }, SLIDE_SECONDS * 1000);
+  });
+}
+
+/* ---------- Previous / next project arrows (project pages only) ----------- */
+
+const siblings = work ? WORKS.filter((w) => w.section === work.section) : [];
+if (siblings.length > 1) {
+  const here = siblings.indexOf(work);
+  const projectArrow = (step, icon, label) => {
+       const w = siblings[(here + step + siblings.length) % siblings.length];
+    const text = esc(`${label}: ${w.title}`);
+    return `<a class="arrow" href="project.html?id=${encodeURIComponent(w.id)}" aria-label="${text}" title="${text}">${icon}</a>`;
+  };
+  main.insertAdjacentHTML("beforeend", `
+    <nav class="project-nav" aria-label="More projects">
+      ${projectArrow(-1, icons.left, "Previous project")}
+      ${projectArrow(1, icons.right, "Next project")}
+    </nav>`);
 }

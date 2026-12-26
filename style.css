@@ -296,3 +296,16 @@ body:has(.preview[open]) { overflow: hidden; }
   .preview-prev { grid-area: 3 / 1; }
   .preview-next { grid-area: 3 / 3; }
 }
+
+/* ---------- Thumbnail slideshow ---------- */
+.media { isolation: isolate; }
+.media img.slide { opacity: 0; transition: opacity 0s 1.5s; }
+.media img.slide.on { opacity: 1; z-index: 1; transition: opacity 1.5s ease; }
+.media video { z-index: 2; }
+
+/* ---------- Previous / next project arrows ---------- */
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 72px;
+}
