@@ -225,7 +225,7 @@ const WORKS = [
     title: `Friendship Simulator`,
     // PLACEHOLDER: short summary
     summary: `This website is an interactive art piece critiquing dark UX patterns. It uses irony and subtle comedic elements, contrasting the loving, friendly pink aesthetics of a dating simulator game with cold, unfeeling UI popups (such as ad banners, confirm shaming, cookie banners, sign up screens).`,
-    tags: [`Graphic design`],
+    tags: [`Website design`,`UX pattern critique`],
     // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
     cover: `images/friendship-simulator/cover.jpg`,
 
@@ -269,7 +269,7 @@ const WORKS = [
     title: `Immersive Exhibit: Bedroom of an Extreme Fangirl`,
     // PLACEHOLDER: short summary
     summary: `An immersive narrative-driven exhibit set in the bedroom of an obsessive fan in which visitors piece together the disappearance of the room's owner.`,
-    tags: [`Graphic design`],
+    tags: [`Experience design`,`Interactive storytelling`,`Installation`],
     // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
     cover: [
       `images/immersive-exhibit/cover-1.jpg`,
