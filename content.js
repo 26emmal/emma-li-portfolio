@@ -182,7 +182,7 @@ const WORKS = [
     summary: `This website educates users on the history of hyperpop, and introduces influential hyperpop artists around the world, as well as pioneering figures in the hyperpop scene. It also allows for interactivity and promotes further interest with a custom hyperpop playlist maker with 12+ songs to choose from.`,
     tags: [`Website design`],
     // PLACEHOLDER: cover image (landscape, about 1600 x 1000)
-    cover: `images/remi-case-comp/cover.jpg`,
+    cover: `images/hyperpop/cover.jpg`,
 
     // --- Shown on the project's own page, from top to bottom ---
     duration: `Nov 2026`,          // PLACEHOLDER
