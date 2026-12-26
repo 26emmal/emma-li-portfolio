@@ -309,3 +309,14 @@ body:has(.preview[open]) { overflow: hidden; }
   justify-content: space-between;
   margin-top: 72px;
 }
+
+/* ---------- Large preview: always show the whole image ---------- */
+.preview .media.loaded { display: block; width: auto; height: auto; max-width: 100%; max-height: none; overflow: visible; }
+.preview .media.loaded img {
+  display: block;
+  width: auto; height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 148px);   /* leaves room for the buttons and counter */
+  max-height: calc(100dvh - 148px);
+  object-fit: contain;
+}

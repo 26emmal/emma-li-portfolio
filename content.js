@@ -163,11 +163,11 @@ const WORKS = [
       `images/remi-case-comp/final-9.jpg`,
     ],
     // PLACEHOLDER: closing paragraph
-    finalText: `Prototype screens built with Replit. 
+    finalText: `Prototype screens built with Replit: case comp teams were required to use Replit for the demo. In the future, I intend to redesign key screens by hand in Figma, and add new features.
     
     As UI/UX and Branding Lead, I directed the flows, features and visual style through 10+ rounds of critique. One key decision was to mark mistakes with a quiet "?" and save corrections for the end, so students can finish their thought. 
     
-    The final prototype includes voice sessions with a live transcript, a session summary and a roadmap of mastered topics. We built it with AI-assisted tools (Claude and Replit) and scripted Remi's responses for the demo. We presented it live to the judges and won the competition. Next, I plan to redesign key screens myself in Figma.`,
+    The final prototype includes voice sessions with a live transcript, a session summary and a roadmap of mastered topics. We built it with AI-assisted tools (Claude and Replit) and scripted Remi's responses for the demo. We presented it live to the judges and won the competition.`,
   },
   
    /* ===== WORK 3 ========================================================== */
@@ -235,6 +235,7 @@ const WORKS = [
     // PLACEHOLDER: looping demo recording (.mp4)
     video: `videos/friendship-simulator.mp4`,
 
+    midFiHeading: `Planning`,
     // PLACEHOLDER: mid-fi pictures
     midFiImages: [
       `images/friendship-simulator/midfi-1.jpg`,
@@ -242,7 +243,6 @@ const WORKS = [
       `images/friendship-simulator/midfi-3.jpg`,
       `images/friendship-simulator/midfi-4.jpg`,
       `images/friendship-simulator/midfi-5.jpg`,
-      `images/friendship-simulator/midfi-6.jpg`,
     ],
     // PLACEHOLDER: paragraph under the mid-fi pictures
     midFiText: `With this piece, I hoped to draw attention to the prevalence of these dark UX patterns, and how websites will try to lull users into a false sense of trust.`,
@@ -254,7 +254,6 @@ const WORKS = [
       `images/friendship-simulator/final-3.jpg`,
       `images/friendship-simulator/final-4.jpg`,
       `images/friendship-simulator/final-5.jpg`,
-      `images/friendship-simulator/final-6.jpg`,
     ],
     // PLACEHOLDER: closing paragraph
     finalText: `In progress: subscription screen which would lead the user to three different endings depending on the “subscription” they select. All endings are negative and end in the user being deceived or losing out in some way.`,
